@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.euruseve.startreroll.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PauseScreenMixin",
+    "accessor.MinecraftServerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "accessor.CreateWorldScreenInvoker",
+    "accessor.PauseScreenAccessor"
+  ]
+}

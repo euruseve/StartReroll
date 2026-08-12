@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "startreroll",
+  "version": "${version}",
+  "name": "Start Reroll",
+  "description": "Lets you instantly reroll your world with same settings and new seed.",
+  "authors": [
+    "euruseve"
+  ],
+  "contact": {
+    "sources": "https://github.com/euruseve/StartReroll"
+  },
+  "license": "MIT",
+  "icon": "assets/startreroll/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "com.euruseve.startreroll.client.StartRerollClient"
+    ]
+  },
+  "mixins": [
+    "startreroll.mixins.json",
+    {
+      "config": "startreroll.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
