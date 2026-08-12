@@ -119,7 +119,7 @@ public abstract class PauseScreenMixin extends Screen {
 
         CreateWorldScreen createScreen = CreateWorldScreen.createFromExisting(
                 mc,
-                () -> mc.gui.setScreen(new TitleScreen()),
+                () -> mc.setScreen(new TitleScreen()),
                 levelSettings,
                 context,
                 null
