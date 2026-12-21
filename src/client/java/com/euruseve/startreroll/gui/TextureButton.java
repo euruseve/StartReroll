@@ -1,8 +1,8 @@
 package com.euruseve.startreroll.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -19,11 +19,11 @@ public class TextureButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         this.extractDefaultSprite(graphics); // фон кнопки
 
         int imgX = getX() + (getWidth() - texW) / 2;
         int imgY = getY() + (getHeight() - texH) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, imgX, imgY, 0, 0, texW, texH, texW, texH);
+        graphics.blit(GuiPipeline.TEXTURED, texture, imgX, imgY, 0, 0, texW, texH, texW, texH);
     }
 }
