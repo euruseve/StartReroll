@@ -4,7 +4,6 @@ import com.euruseve.startreroll.config.StartRerollConfig;
 import com.euruseve.startreroll.gui.TextureButton;
 import com.euruseve.startreroll.mixin.client.accessor.CreateWorldScreenInvoker;
 import com.euruseve.startreroll.mixin.client.accessor.MinecraftServerAccessor;
-import com.euruseve.startreroll.mixin.client.accessor.PauseScreenAccessor;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -16,6 +15,7 @@ import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationContext;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
@@ -40,7 +40,12 @@ public abstract class PauseScreenMixin extends Screen {
     private void addRerollButton(CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
 
-        Button disconnectButton = ((PauseScreenAccessor)(Object)this).getDisconnectButton();
+        Button disconnectButton = this.children().stream()
+                .filter(Button.class::isInstance)
+                .map(Button.class::cast)
+                .filter(button -> button.getMessage().equals(CommonComponents.disconnectButtonLabel(mc.isLocalServer())))
+                .findFirst()
+                .orElse(null);
         if (disconnectButton == null) return;
 
         int btnSize = 20;

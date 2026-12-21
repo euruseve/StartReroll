@@ -13,7 +13,6 @@
     "requireAnnotations": true
   },
   "mixins": [
-    "accessor.CreateWorldScreenInvoker",
-    "accessor.PauseScreenAccessor"
+    "accessor.CreateWorldScreenInvoker"
   ]
 }
